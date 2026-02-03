@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine, Lisa?</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      overflow: hidden;
+      background: linear-gradient(to top right, #ffe4e6, #fecdd3);
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      to {
+        transform: translateY(-110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen font-sans">
+
+  <!-- Spotify Embed (Meddle About – Chase Atlantic) -->
+  <iframe style="border-radius:12px; position:fixed; top:10px; left:10px;"
+    src="https://open.spotify.com/embed/track/5VnDkUNyX6u5u8dXl0sNnM?utm_source=generator"
+    width="300" height="80" frameBorder="0"
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+  </iframe>
+
+  <div class="text-center p-6 bg-white rounded-2xl shadow-xl max-w-md relative z-10">
+    <img id="mainGif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" 
+         class="mx-auto w-60 rounded-xl mb-4" alt="cute gif">
+
+    <h1 id="question" class="text-3xl font-bold text-pink-600 mb-6">
+      Lisa, will you be my Valentine? 💖
+    </h1>
+
+    <div class="flex justify-center gap-4 relative">
+      <button id="yesBtn"
+        class="bg-pink-500 hover:bg-pink-600 text-white px-6 py-2 rounded-xl text-lg transition">
+        Yes 💘
+      </button>
+
+      <button id="noBtn"
+        class="bg-gray-400 hover:bg-gray-500 text-white px-6 py-2 rounded-xl text-lg transition absolute">
+        No 😢
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const gif = document.getElementById("mainGif");
+    const question = document.getElementById("question");
+
+    const noMessages = [
+      "Are you sure, Lisa? 🥺",
+      "Really sure?? 😭",
+      "Think again, Lisa 💔",
+      "I'll be sad... 😢",
+      "Last chance, Lisa! 💘"
+    ];
+
+    let noCount = 0;
+
+    noBtn.addEventListener("mouseover", () => {
+      const x = Math.random() * 250 - 125;
+      const y = Math.random() * 150 - 75;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+      if (noCount < noMessages.length) {
+        question.textContent = noMessages[noCount];
+        noCount++;
+      }
+    });
+
+    yesBtn.addEventListener("click", () => {
+      gif.src = "https://media.giphy.com/media/111ebonMs90YLu/giphy.gif";
+      question.textContent = "YAY!!! Lisa said YES!!! 💖✨";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+
+      confetti({
+        particleCount: 200,
+        spread: 120,
+        origin: { y: 0.6 }
+      });
+    });
+
+    // Create floating hearts
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+      heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 6000);
+    }
+
+    setInterval(createHeart, 300);
+  </script>
+
+</body>
+</html>
